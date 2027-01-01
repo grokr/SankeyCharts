@@ -62,3 +62,13 @@ add up, because anything the SEC data doesn't name goes into an "Other" line. A 
 chart says when that remainder is large, so compare those with the filing.
 
 Tests: `python3 -m unittest discover tests`
+
+## Disclaimer
+
+The charts are generated automatically from public filings and may contain errors or leave things
+out. Check the original filing before relying on a figure. Nothing here is investment advice. This
+project is not affiliated with or endorsed by the SEC or any company shown.
+
+## License
+
+[MIT](LICENSE)
