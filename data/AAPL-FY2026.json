@@ -7,7 +7,28 @@
   "currency": "USD",
   "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
   "revenue": 478834000000,
-  "segments": [],
+  "segments": [
+    {
+      "name": "iPhone",
+      "value": 254098000000
+    },
+    {
+      "name": "Services",
+      "value": 123301000000
+    },
+    {
+      "name": "Mac",
+      "value": 37929000000
+    },
+    {
+      "name": "Wearables, Home and Accessories",
+      "value": 35577000000
+    },
+    {
+      "name": "iPad",
+      "value": 27929000000
+    }
+  ],
   "cost_of_revenue": 245232000000,
   "gross_profit": 233602000000,
   "operating_expenses": [
@@ -26,5 +47,6 @@
   "income_tax": 27062000000,
   "other_after_tax": 0,
   "net_income": 132175000000,
-  "notes": []
+  "notes": [],
+  "segments_source": "Apple 10-K for fiscal 2026, net sales by category."
 }

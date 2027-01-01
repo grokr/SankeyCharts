@@ -317,6 +317,8 @@ def render(st):
         source = f'<a href="{escape(source)}">{escape(source)}</a>'
     else:
         source = escape(source)
+    if st.get("segments") and st.get("segments_source"):
+        source += f"<br>Revenue by segment: {escape(str(st['segments_source']))}"
     notes = "".join(f"<li>{escape(str(n))}</li>" for n in st.get("notes") or [])
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">

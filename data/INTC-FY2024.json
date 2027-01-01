@@ -7,7 +7,24 @@
   "currency": "USD",
   "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000009/",
   "revenue": 53101000000,
-  "segments": [],
+  "segments": [
+    {
+      "name": "Client Computing",
+      "value": 30290000000
+    },
+    {
+      "name": "Data Center and AI",
+      "value": 12817000000
+    },
+    {
+      "name": "Network and Edge",
+      "value": 5842000000
+    },
+    {
+      "name": "Foundry and other, net",
+      "value": 4152000000
+    }
+  ],
   "cost_of_revenue": 35756000000,
   "gross_profit": 17345000000,
   "operating_expenses": [
@@ -30,5 +47,6 @@
   "income_tax": 8023000000,
   "other_after_tax": 477000000,
   "net_income": -18756000000,
-  "notes": []
+  "notes": [],
+  "segments_source": "Intel 10-K for 2024, operating segments. Foundry and other is total revenue less the three product groups, so it is after sales between Intel's own segments."
 }

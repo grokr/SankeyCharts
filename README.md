@@ -24,7 +24,9 @@ Revenue by segment is not in this SEC data. Add it to the file in `data/`, then 
 "segments": [{"name": "Products", "value": 294866000000}, {"name": "Services", "value": 96169000000}]
 ```
 
-Running `fetch` again keeps your segments. Other edits to the file are replaced.
+Add `"segments_source": "..."` to say under the chart where they came from.
+
+Running `fetch` again keeps your segments and their source. Other edits to the file are replaced.
 
 For a company that does not file with the SEC, write the file by hand:
 
