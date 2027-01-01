@@ -1,0 +1,30 @@
+{
+  "company": "Apple Inc.",
+  "ticker": "AAPL",
+  "period": "FY2026",
+  "period_start": "2025-09-28",
+  "period_end": "2026-09-26",
+  "currency": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+  "revenue": 478834000000,
+  "segments": [],
+  "cost_of_revenue": 245232000000,
+  "gross_profit": 233602000000,
+  "operating_expenses": [
+    {
+      "name": "Research and development",
+      "value": 45765000000
+    },
+    {
+      "name": "Selling, general and administrative",
+      "value": 29774000000
+    }
+  ],
+  "operating_income": 158063000000,
+  "other_income": 1174000000,
+  "pretax_income": 159237000000,
+  "income_tax": 27062000000,
+  "other_after_tax": 0,
+  "net_income": 132175000000,
+  "notes": []
+}

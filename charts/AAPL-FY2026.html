@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apple Inc., FY2026</title><style>
+.viz-root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;
+--line:#e7e7e7;--revenue:#8a8a8a;--profit:#257de0;--cost:#ec4647;--flow:.32}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{
+color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;
+--line:#303030;--revenue:#8a8a8a;--profit:#338ced;--cost:#eb6263;--flow:.4}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;
+--ink:#efefef;--ink2:#9c9c9c;--line:#303030;--profit:#338ced;--cost:#eb6263;--flow:.4}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px;background:var(--page);color:var(--ink);
+font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1320px;margin:auto}
+h1{font-size:22px;line-height:1.25;margin:0 0 4px}
+.sub,.notes,.source{color:var(--ink2)} .sub{margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--ink2);font-size:13px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;
+vertical-align:-1px}
+.scroll{overflow-x:auto} svg{display:block;width:100%;height:auto;margin-top:8px}
+.link{fill-opacity:var(--flow);outline:none} .link:hover,.link:focus{fill-opacity:.65}
+.node{outline:none} .node:hover,.node:focus{stroke:var(--ink);stroke-width:1.5}
+.revenue{fill:var(--revenue)} .profit{fill:var(--profit)} .cost,.loss{fill:var(--cost)}
+text{font-size:13px;fill:var(--ink2);pointer-events:none;
+paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+text .v{fill:var(--ink);font-weight:600}
+details{margin-top:16px} summary{cursor:pointer}
+a{color:var(--profit)}
+table{border-collapse:collapse;margin-top:8px;width:100%;max-width:560px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--ink2)}
+.source{overflow-wrap:anywhere} td+td{white-space:nowrap}
+td+td,th+th{text-align:right;font-variant-numeric:tabular-nums}
+#tip{position:fixed;display:none;pointer-events:none;background:var(--surface);
+color:var(--ink2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;
+box-shadow:0 4px 16px rgba(0,0,0,.18);max-width:280px;z-index:2}
+#tip b{display:block;color:var(--ink);font-size:15px}
+</style></head>
+<body class="viz-root"><main>
+<h1>Apple Inc., FY2026</h1>
+<p class="sub">Income statement · 2025-09-28 to 2026-09-26</p>
+<div class="card"><div class="legend">
+<span><i style="background:var(--revenue)"></i>Revenue</span>
+<span><i style="background:var(--profit)"></i>Profit and gains</span>
+<span><i style="background:var(--cost)"></i>Costs and losses</span></div>
+<div class="scroll"><svg viewBox="0 0 947 676" style="min-width:758px;max-width:1089px" role="group" aria-label="Sankey chart of the income statement"><path class="link profit" d="M663.2 101.5C751.2 101.5 751.2 101.5 839.2 101.5V200.9C751.2 200.9 751.2 200.9 663.2 200.9Z" tabindex="0" role="img" data-v="$132.2B" data-n="Pretax income → Net income · 27.6% of revenue" aria-label="Pretax income → Net income: $132.2B, 27.6% of revenue"/><path class="link cost" d="M663.2 200.9C751.2 200.9 751.2 252.9 839.2 252.9V273.2C751.2 273.2 751.2 221.2 663.2 221.2Z" tabindex="0" role="img" data-v="$27.1B" data-n="Pretax income → Income tax · 5.7% of revenue" aria-label="Pretax income → Income tax: $27.1B, 5.7% of revenue"/><path class="link profit" d="M473.2 48.0C561.2 48.0 561.2 101.5 649.2 101.5V102.5C561.2 102.5 561.2 49.0 473.2 49.0Z" tabindex="0" role="img" data-v="$1.2B" data-n="Other income, net → Pretax income · 0.2% of revenue" aria-label="Other income, net → Pretax income: $1.2B, 0.2% of revenue"/><path class="link profit" d="M473.2 102.4C561.2 102.4 561.2 102.5 649.2 102.5V221.3C561.2 221.3 561.2 221.2 473.2 221.2Z" tabindex="0" role="img" data-v="$158.1B" data-n="Operating income → Pretax income · 33.0% of revenue" aria-label="Operating income → Pretax income: $158.1B, 33.0% of revenue"/><path class="link profit" d="M283.2 102.4C371.2 102.4 371.2 102.4 459.2 102.4V221.2C371.2 221.2 371.2 221.2 283.2 221.2Z" tabindex="0" role="img" data-v="$158.1B" data-n="Gross profit → Operating income · 33.0% of revenue" aria-label="Gross profit → Operating income: $158.1B, 33.0% of revenue"/><path class="link cost" d="M283.2 221.2C371.2 221.2 371.2 340.2 459.2 340.2V397.0C371.2 397.0 371.2 278.0 283.2 278.0Z" tabindex="0" role="img" data-v="$75.5B" data-n="Gross profit → Operating expenses · 15.8% of revenue" aria-label="Gross profit → Operating expenses: $75.5B, 15.8% of revenue"/><path class="link cost" d="M473.2 340.2C561.2 340.2 561.2 325.2 649.2 325.2V359.6C561.2 359.6 561.2 374.6 473.2 374.6Z" tabindex="0" role="img" data-v="$45.8B" data-n="Operating expenses → Research and development · 9.6% of revenue" aria-label="Operating expenses → Research and development: $45.8B, 9.6% of revenue"/><path class="link cost" d="M473.2 374.6C561.2 374.6 561.2 389.6 649.2 389.6V412.0C561.2 412.0 561.2 397.0 473.2 397.0Z" tabindex="0" role="img" data-v="$29.8B" data-n="Operating expenses → Selling, general and administrative · 6.2% of revenue" aria-label="Operating expenses → Selling, general and administrative: $29.8B, 6.2% of revenue"/><path class="link profit" d="M93.2 102.4C181.2 102.4 181.2 102.4 269.2 102.4V278.0C181.2 278.0 181.2 278.0 93.2 278.0Z" tabindex="0" role="img" data-v="$233.6B" data-n="Revenue → Gross profit · 48.8% of revenue" aria-label="Revenue → Gross profit: $233.6B, 48.8% of revenue"/><path class="link cost" d="M93.2 278.0C181.2 278.0 181.2 464.0 269.2 464.0V648.4C181.2 648.4 181.2 462.4 93.2 462.4Z" tabindex="0" role="img" data-v="$245.2B" data-n="Revenue → Cost of revenue · 51.2% of revenue" aria-label="Revenue → Cost of revenue: $245.2B, 51.2% of revenue"/><rect class="node profit" x="839.2" y="101.5" width="14" height="99.4" rx="2" tabindex="0" role="img" data-v="$132.2B" data-n="Net income · 27.6% of revenue" aria-label="Net income: $132.2B, 27.6% of revenue"/><rect class="node profit" x="649.2" y="101.5" width="14" height="119.7" rx="2" tabindex="0" role="img" data-v="$159.2B" data-n="Pretax income · 33.3% of revenue" aria-label="Pretax income: $159.2B, 33.3% of revenue"/><rect class="node cost" x="839.2" y="252.9" width="14" height="20.3" rx="2" tabindex="0" role="img" data-v="$27.1B" data-n="Income tax · 5.7% of revenue" aria-label="Income tax: $27.1B, 5.7% of revenue"/><rect class="node profit" x="459.2" y="102.4" width="14" height="118.8" rx="2" tabindex="0" role="img" data-v="$158.1B" data-n="Operating income · 33.0% of revenue" aria-label="Operating income: $158.1B, 33.0% of revenue"/><rect class="node profit" x="459.2" y="48.0" width="14" height="1.5" rx="2" tabindex="0" role="img" data-v="$1.2B" data-n="Other income, net · 0.2% of revenue" aria-label="Other income, net: $1.2B, 0.2% of revenue"/><rect class="node profit" x="269.2" y="102.4" width="14" height="175.6" rx="2" tabindex="0" role="img" data-v="$233.6B" data-n="Gross profit · 48.8% of revenue" aria-label="Gross profit: $233.6B, 48.8% of revenue"/><rect class="node cost" x="459.2" y="340.2" width="14" height="56.8" rx="2" tabindex="0" role="img" data-v="$75.5B" data-n="Operating expenses · 15.8% of revenue" aria-label="Operating expenses: $75.5B, 15.8% of revenue"/><rect class="node cost" x="649.2" y="325.2" width="14" height="34.4" rx="2" tabindex="0" role="img" data-v="$45.8B" data-n="Research and development · 9.6% of revenue" aria-label="Research and development: $45.8B, 9.6% of revenue"/><rect class="node cost" x="649.2" y="389.6" width="14" height="22.4" rx="2" tabindex="0" role="img" data-v="$29.8B" data-n="Selling, general and administrative · 6.2% of revenue" aria-label="Selling, general and administrative: $29.8B, 6.2% of revenue"/><rect class="node revenue" x="79.2" y="102.4" width="14" height="360.0" rx="2" tabindex="0" role="img" data-v="$478.8B" data-n="Revenue · 100.0% of revenue" aria-label="Revenue: $478.8B, 100.0% of revenue"/><rect class="node cost" x="269.2" y="464.0" width="14" height="184.4" rx="2" tabindex="0" role="img" data-v="$245.2B" data-n="Cost of revenue · 51.2% of revenue" aria-label="Cost of revenue: $245.2B, 51.2% of revenue"/><text text-anchor="start"><tspan x="861.2" y="147.2">Net income</tspan><tspan x="861.2" y="163.2"><tspan class="v">$132.2B</tspan></tspan></text><text text-anchor="middle"><tspan x="656.2" y="78.5">Pretax income</tspan><tspan x="656.2" y="94.5"><tspan class="v">$159.2B</tspan></tspan></text><text text-anchor="start"><tspan x="861.2" y="259.0">Income tax</tspan><tspan x="861.2" y="275.0"><tspan class="v">$27.1B</tspan></tspan></text><text text-anchor="middle"><tspan x="466.2" y="79.4">Operating income</tspan><tspan x="466.2" y="95.4"><tspan class="v">$158.1B</tspan></tspan></text><text text-anchor="end"><tspan x="451.2" y="44.8">Other income, net</tspan><tspan x="451.2" y="60.8"><tspan class="v">$1.2B</tspan></tspan></text><text text-anchor="middle"><tspan x="276.2" y="79.4">Gross profit</tspan><tspan x="276.2" y="95.4"><tspan class="v">$233.6B</tspan></tspan></text><text text-anchor="middle"><tspan x="466.2" y="317.2">Operating expenses</tspan><tspan x="466.2" y="333.2"><tspan class="v">$75.5B</tspan></tspan></text><text text-anchor="start"><tspan x="671.2" y="338.4">Research and development</tspan><tspan x="671.2" y="354.4"><tspan class="v">$45.8B</tspan></tspan></text><text text-anchor="start"><tspan x="671.2" y="396.8">Selling, general and administrative</tspan><tspan x="671.2" y="412.8"><tspan class="v">$29.8B</tspan></tspan></text><text text-anchor="end"><tspan x="71.2" y="278.4">Revenue</tspan><tspan x="71.2" y="294.4"><tspan class="v">$478.8B</tspan></tspan></text><text text-anchor="start"><tspan x="291.2" y="552.2">Cost of revenue</tspan><tspan x="291.2" y="568.2"><tspan class="v">$245.2B</tspan></tspan></text></svg></div></div>
+<details><summary>Show as a table</summary><table><thead><tr><th>Line</th><th>Amount</th><th>% of revenue</th></tr></thead><tbody><tr><td><b>Revenue</b></td><td>$478.8B</td><td>100.0%</td></tr><tr><td>Cost of revenue</td><td>−$245.2B</td><td>-51.2%</td></tr><tr><td><b>Gross profit</b></td><td>$233.6B</td><td>48.8%</td></tr><tr><td>Research and development</td><td>−$45.8B</td><td>-9.6%</td></tr><tr><td>Selling, general and administrative</td><td>−$29.8B</td><td>-6.2%</td></tr><tr><td><b>Operating income</b></td><td>$158.1B</td><td>33.0%</td></tr><tr><td>Other income, net</td><td>$1.2B</td><td>0.2%</td></tr><tr><td><b>Pretax income</b></td><td>$159.2B</td><td>33.3%</td></tr><tr><td>Income tax</td><td>−$27.1B</td><td>-5.7%</td></tr><tr><td><b>Net income</b></td><td>$132.2B</td><td>27.6%</td></tr></tbody></table></details>
+
+<p class="source">Source: <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/">https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/</a></p>
+</main><div id="tip" role="status"></div><script>
+const tip=document.getElementById('tip');
+function show(el,x,y){tip.replaceChildren();const b=document.createElement('b');
+b.textContent=el.dataset.v;tip.append(b,el.dataset.n);tip.style.display='block';
+const r=tip.getBoundingClientRect();
+tip.style.left=Math.max(8,Math.min(x+14,innerWidth-r.width-8))+'px';
+tip.style.top=Math.max(8,Math.min(y+14,innerHeight-r.height-8))+'px'}
+const hide=()=>tip.style.display='none';
+document.querySelectorAll('[data-v]').forEach(el=>{
+el.addEventListener('pointermove',e=>show(el,e.clientX,e.clientY));
+el.addEventListener('pointerleave',hide);el.addEventListener('blur',hide);
+el.addEventListener('focus',()=>{const r=el.getBoundingClientRect();
+show(el,r.left+r.width/2,r.top+r.height/2)})});
+</script></body></html>

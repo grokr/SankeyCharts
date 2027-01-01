@@ -1,0 +1,34 @@
+{
+  "company": "Intel Corporation",
+  "ticker": "INTC",
+  "period": "FY2024",
+  "period_start": "2023-12-31",
+  "period_end": "2024-12-28",
+  "currency": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000009/",
+  "revenue": 53101000000,
+  "segments": [],
+  "cost_of_revenue": 35756000000,
+  "gross_profit": 17345000000,
+  "operating_expenses": [
+    {
+      "name": "Research and development",
+      "value": 16546000000
+    },
+    {
+      "name": "Selling, general and administrative",
+      "value": 5507000000
+    },
+    {
+      "name": "Other operating expenses",
+      "value": 6970000000
+    }
+  ],
+  "operating_income": -11678000000,
+  "other_income": 468000000,
+  "pretax_income": -11210000000,
+  "income_tax": 8023000000,
+  "other_after_tax": 477000000,
+  "net_income": -18756000000,
+  "notes": []
+}
