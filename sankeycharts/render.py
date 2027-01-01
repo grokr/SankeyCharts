@@ -17,7 +17,7 @@ SYMBOLS = {"USD": "$", "EUR": "€", "GBP": "£", "JPY": "¥"}
 class Node:
     name: str
     value: float          # signed, as reported
-    kind: str             # revenue | profit | cost | loss
+    kind: str             # revenue | profit | cost | loss | internal
     col: int = 0
     y: float = 0
     h: float = 0
@@ -57,6 +57,10 @@ def layout(st):
     revenue, segments, chain = stages(st)
     scale = st.get("scale", 1)
     largest = max([revenue] + [abs(s.carry) for s in chain] + [abs(s.amount) for s in chain])
+    first = revenue
+    if chain[0].kind == "internal":
+        first = revenue - chain[0].amount
+        largest = max(largest, first)
     px = PLOT / largest
     nodes, links = [], []
 
@@ -73,6 +77,8 @@ def layout(st):
             b.links_in.append(l)
 
     def carry_node(value, name):
+        if name == "Revenue":
+            return node(name, value, "revenue")
         return node(name, value, "profit" if value >= 0 else "loss")
 
     last = chain[-1]
@@ -82,11 +88,12 @@ def layout(st):
 
     for i in range(len(chain) - 1, -1, -1):
         s = chain[i]
-        prev_value = chain[i - 1].carry if i else revenue
+        prev_value = chain[i - 1].carry if i else first
         prev = carry_node(prev_value, chain[i - 1].carry_name) if i else \
-            node("Revenue", revenue, "revenue")
+            node("Revenue" if first == revenue else "Before deductions", first, "revenue")
         amount, size = s.amount, abs(s.amount) * px
-        adj = node(s.name, amount, "profit" if amount > 0 else "cost")
+        adj = node(s.name, amount, "profit" if amount > 0 else
+                   "internal" if s.kind == "internal" else "cost")
         adj.h = max(size, 1.5)
         adj.label = "left" if amount > 0 else "right"
         kind = adj.kind
@@ -107,7 +114,7 @@ def layout(st):
                 adj.col, band = nxt.col, floor + GAP
                 adj.y = band + max(0, (items_h - adj.h) / 2)
                 floor = band + max(adj.h, items_h)
-                link(prev, nxt, s.carry, "profit")
+                link(prev, nxt, s.carry, nxt.kind)
                 link(prev, adj, -amount, kind)
         elif not was_up and not is_up:
             prev.col = nxt.col + 1
@@ -182,12 +189,12 @@ def layout(st):
 
 CSS = """
 .viz-root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;
---line:#e7e7e7;--revenue:#8a8a8a;--profit:#257de0;--cost:#ec4647;--flow:.32}
+--line:#e7e7e7;--revenue:#008a17;--internal:#8a8a8a;--profit:#257de0;--cost:#ec4647;--flow:.32}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{
 color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;
---line:#303030;--revenue:#8a8a8a;--profit:#338ced;--cost:#eb6263;--flow:.4}}
+--line:#303030;--revenue:#0aac23;--profit:#338ced;--cost:#eb6263;--flow:.4}}
 :root[data-theme="dark"] .viz-root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;
---ink:#efefef;--ink2:#9c9c9c;--line:#303030;--profit:#338ced;--cost:#eb6263;--flow:.4}
+--ink:#efefef;--ink2:#9c9c9c;--line:#303030;--revenue:#0aac23;--profit:#338ced;--cost:#eb6263;--flow:.4}
 *{box-sizing:border-box}
 body{margin:0;padding:24px 16px;background:var(--page);color:var(--ink);
 font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -201,7 +208,7 @@ vertical-align:-1px}
 .scroll{overflow-x:auto} svg{display:block;width:100%;height:auto;margin-top:8px}
 .link{fill-opacity:var(--flow);outline:none} .link:hover,.link:focus{fill-opacity:.65}
 .node{outline:none} .node:hover,.node:focus{stroke:var(--ink);stroke-width:1.5}
-.revenue{fill:var(--revenue)} .profit{fill:var(--profit)} .cost,.loss{fill:var(--cost)}
+.revenue{fill:var(--revenue)} .internal{fill:var(--internal)} .profit{fill:var(--profit)} .cost,.loss{fill:var(--cost)}
 text{font-size:13px;fill:var(--ink2);pointer-events:none;
 paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
 text .v{fill:var(--ink);font-weight:600}
@@ -272,7 +279,7 @@ def _svg(st, nodes, links):
     for n in nodes:
         x, y = left + n.col * COL, top + n.y
         # Costs are stored negative; the colour and name already say they are costs.
-        shown = abs(n.value) if n.kind == "cost" else n.value
+        shown = abs(n.value) if n.kind in ("cost", "internal") else n.value
         bars.append(f'<rect class="node {n.kind}" x="{x:.1f}" y="{y:.1f}" width="{NODE_W}" '
                     f'height="{n.h:.1f}" rx="2" {tip(n.name, shown)}/>')
         value = f'<tspan class="v">{escape(money(shown, currency))}</tspan>'
@@ -294,7 +301,8 @@ def _table(st):
     revenue, segments, chain = stages(st)
     scale, currency = st.get("scale", 1), st.get("currency", "USD")
     rows = [(f"{n} (revenue)", v, False) for n, v in segments]
-    rows.append(("Revenue", revenue, True))
+    if chain[0].kind != "internal":
+        rows.append(("Revenue", revenue, True))
     for s in chain:
         rows += [(n, -v, False) for n, v in s.items] if s.items else [(s.name, s.amount, False)]
         rows.append((s.carry_name, s.carry, True))
@@ -319,6 +327,8 @@ def render(st):
         source = escape(source)
     if st.get("segments") and st.get("segments_source"):
         source += f"<br>Revenue by segment: {escape(str(st['segments_source']))}"
+    internal = ('<span><i style="background:var(--internal)"></i>Taken off to reach revenue</span>'
+                if any(n.kind == "internal" for n in nodes) else "")
     notes = "".join(f"<li>{escape(str(n))}</li>" for n in st.get("notes") or [])
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -330,7 +340,7 @@ def render(st):
 <div class="card"><div class="legend">
 <span><i style="background:var(--revenue)"></i>Revenue</span>
 <span><i style="background:var(--profit)"></i>Profit and gains</span>
-<span><i style="background:var(--cost)"></i>Costs and losses</span></div>
+<span><i style="background:var(--cost)"></i>Costs and losses</span>{internal}</div>
 <div class="scroll">{_svg(st, nodes, links)}</div></div>
 {_table(st)}
 {f'<ul class="notes">{notes}</ul>' if notes else ""}

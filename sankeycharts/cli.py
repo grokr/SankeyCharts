@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from .edgar import EdgarError, fetch
+from .edgar import AUTOMATIC, EdgarError, fetch
 from .render import render
 from .statement import StatementError
 
@@ -44,9 +44,11 @@ def main(argv=None):
                 path = ROOT / "data" / f"{st['ticker']}-{st['period'].replace(' ', '-')}.json"
                 if path.exists():  # keep segments that were added by hand
                     old = json.loads(path.read_text())
-                    for key in ("segments", "segments_source"):
-                        if old.get(key):
-                            st[key] = old[key]
+                    if old.get("segments") and old.get("segments_source") != AUTOMATIC:
+                        st["segments"] = old["segments"]
+                        st["segments_source"] = old.get("segments_source")
+                        st["notes"] = [n for n in st["notes"]
+                                       if not n.startswith("Revenue sources are not shown")]
                 path.parent.mkdir(exist_ok=True)
                 path.write_text(json.dumps(st, indent=2) + "\n")
                 print(f"Data: {path}")

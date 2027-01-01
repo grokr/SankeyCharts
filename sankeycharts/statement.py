@@ -45,7 +45,10 @@ def _items(st, key):
 
 
 def stages(st):
-    """Return (revenue, segments, [Stage]); raise StatementError if it does not add up."""
+    """Return (revenue, segments, [Stage]); raise StatementError if it does not add up.
+
+    Negative segments become a first stage that is taken off to reach revenue.
+    """
     revenue = _number(st, "revenue", required=True)
     if revenue <= 0:
         raise StatementError("'revenue' must be above zero to draw a chart")
@@ -62,13 +65,19 @@ def stages(st):
         return computed if reported is None else reported
 
     segments = _items(st, "segments")
-    if any(v < 0 for _, v in segments):
-        raise StatementError("segments cannot be negative; net eliminations into another segment")
     if segments:
         check("Revenue by segment", sum(v for _, v in segments), "revenue")
 
     chain = []
     carry = revenue
+    # Sources can add up to more than revenue, when segments sell to each other or a
+    # company takes off customer incentives. Show what comes off.
+    internal = [(n, v) for n, v in segments if v < 0]
+    if internal:
+        segments = [(n, v) for n, v in segments if v > 0]
+        taken = sum(v for _, v in internal)
+        name = internal[0][0] if len(internal) == 1 else "Deductions"
+        chain.append(Stage(name, taken, revenue, "Revenue", [], "internal"))
 
     def add(name, amount, carry_name, kind, key=None, items=()):
         nonlocal carry
@@ -93,7 +102,7 @@ def stages(st):
     # Banks and insurers report no operating income: their costs lead straight to pretax.
     has_operating = st.get("operating_income") is not None or _number(st, "other_income")
     if costs:
-        name = "Operating expenses" if chain else "Costs and expenses"
+        name = "Operating expenses" if cost else "Costs and expenses"
         add(name, -sum(v for _, v in costs),
             "Operating income" if has_operating else "Pretax income", "cost",
             "operating_income" if has_operating else "pretax_income", costs)
@@ -117,7 +126,7 @@ def stages(st):
         add("Other after-tax items", after, "Net income", "gain" if after > 0 else "cost",
             "net_income")
     check("Net income", carry, "net_income")
-    if not chain:
+    if not any(s.kind != "internal" for s in chain):
         raise StatementError("nothing to draw: there are no costs between revenue and net income")
     for s in chain:
         if s.carry_name == "Income after tax" and s.carry < 0:

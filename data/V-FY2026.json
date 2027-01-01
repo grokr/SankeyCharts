@@ -1,0 +1,54 @@
+{
+  "company": "VISA INC.",
+  "ticker": "V",
+  "period": "FY2026",
+  "period_start": "2025-10-01",
+  "period_end": "2026-09-30",
+  "currency": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/",
+  "revenue": 45903000000,
+  "segments": [
+    {
+      "name": "Data processing revenue",
+      "value": 23374000000.0
+    },
+    {
+      "name": "Service revenue",
+      "value": 19918000000.0
+    },
+    {
+      "name": "International transaction revenue",
+      "value": 15251000000.0
+    },
+    {
+      "name": "Other revenue",
+      "value": 5677000000.0
+    },
+    {
+      "name": "Client incentives",
+      "value": -18317000000.0
+    }
+  ],
+  "cost_of_revenue": null,
+  "gross_profit": null,
+  "operating_expenses": [
+    {
+      "name": "General and administrative",
+      "value": 2297000000
+    },
+    {
+      "name": "Other operating expenses",
+      "value": 15496000000
+    }
+  ],
+  "operating_income": 28110000000,
+  "other_income": -17000000,
+  "pretax_income": 28093000000,
+  "income_tax": 4589000000,
+  "other_after_tax": 0,
+  "net_income": 23504000000,
+  "notes": [
+    "Other operating expenses (34% of revenue) is a remainder that the SEC data does not break down. See the filing for detail."
+  ],
+  "segments_source": "read automatically from the data in the filing."
+}

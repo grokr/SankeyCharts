@@ -10,23 +10,23 @@
   "segments": [
     {
       "name": "iPhone",
-      "value": 254098000000
+      "value": 254098000000.0
     },
     {
       "name": "Services",
-      "value": 123301000000
+      "value": 123301000000.0
     },
     {
       "name": "Mac",
-      "value": 37929000000
+      "value": 37929000000.0
     },
     {
       "name": "Wearables, Home and Accessories",
-      "value": 35577000000
+      "value": 35577000000.0
     },
     {
       "name": "iPad",
-      "value": 27929000000
+      "value": 27929000000.0
     }
   ],
   "cost_of_revenue": 245232000000,
@@ -48,5 +48,5 @@
   "other_after_tax": 0,
   "net_income": 132175000000,
   "notes": [],
-  "segments_source": "Apple 10-K for fiscal 2026, net sales by category."
+  "segments_source": "read automatically from the data in the filing."
 }

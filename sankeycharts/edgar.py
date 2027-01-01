@@ -7,12 +7,17 @@ import urllib.error
 import urllib.request
 from datetime import date
 from pathlib import Path
+from xml.etree.ElementTree import ParseError
+
+from .sources import revenue_sources
 
 CACHE = Path(__file__).resolve().parent.parent / ".cache"
 CIKS = Path(__file__).with_name("ciks.json")
 CACHE_SECONDS = 24 * 3600
 TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 FACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
+
+AUTOMATIC = "read automatically from the data in the filing."
 
 ANNUAL_FORMS = {"10-K", "10-K405", "20-F", "40-F"}
 # Lines tagged by each company differently: the first tag found wins.
@@ -50,12 +55,13 @@ class EdgarError(RuntimeError):
     pass
 
 
-def _get(url, name):
+def _get(url, name, max_age=CACHE_SECONDS):
+    """Download a file, or reuse the saved copy. Returns bytes."""
     path = CACHE / name
-    if path.exists() and time.time() - path.stat().st_mtime < CACHE_SECONDS:
-        return json.loads(path.read_text())
-    # The SEC asks automated clients to identify themselves. Set SEC_USER_AGENT to
-    # "Your Name you@example.com" if it refuses the generic name.
+    if path.exists() and (max_age is None or time.time() - path.stat().st_mtime < max_age):
+        return path.read_bytes()
+    # The SEC asks automated clients to identify themselves with a contact address, and
+    # refuses to serve filings (though not company facts) without one.
     agent = os.environ.get("SEC_USER_AGENT", "SankeyCharts/1.0")
     request = urllib.request.Request(url, headers={"User-Agent": agent})
     try:
@@ -74,10 +80,9 @@ def _get(url, name):
         raise EdgarError(f"The SEC answered {e.code} for {url}.{hint}") from e
     except OSError as e:
         raise EdgarError(f"Could not reach {url}: {e}") from e
-    data = json.loads(body)
-    CACHE.mkdir(exist_ok=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(body)
-    return data
+    return body
 
 
 def company_facts(ticker):
@@ -87,7 +92,7 @@ def company_facts(ticker):
     cik = int(wanted) if wanted.isdigit() else json.loads(CIKS.read_text()).get(wanted)
     if cik is None:
         try:
-            rows = _get(TICKERS_URL, "tickers.json").values()
+            rows = json.loads(_get(TICKERS_URL, "tickers.json")).values()
         except EdgarError as e:
             raise EdgarError(f"{ticker} is not in the bundled ticker list, and the SEC's full list "
                              "is unavailable. Use the company's CIK number instead (search "
@@ -95,7 +100,7 @@ def company_facts(ticker):
         cik = next((int(r["cik_str"]) for r in rows if r["ticker"].upper() == wanted), None)
     if cik is None:
         raise EdgarError(f"No SEC filer has the ticker {ticker!r}")
-    return _get(FACTS_URL.format(cik=cik), f"{cik}.json"), cik
+    return json.loads(_get(FACTS_URL.format(cik=cik), f"{cik}.json")), cik
 
 
 def _days(fact):
@@ -163,7 +168,7 @@ def _lines(facts, period):
 
 
 def _pick(facts, year, quarter):
-    """Return (period, lines, year, notes)."""
+    """Return (period, lines, year, notes, nine-month period for a Q4)."""
     annual = facts.periods(ANNUAL_FORMS, 350, 380)
     if quarter in (1, 2, 3):
         found = facts.periods({"10-Q"}, 75, 105)
@@ -180,7 +185,7 @@ def _pick(facts, year, quarter):
     period = years[year]
     lines = _lines(facts, period)
     if quarter != 4:
-        return period, lines, year, []
+        return period, lines, year, [], None
 
     # Nobody files a fourth quarter: it is the full year less the first nine months.
     nine = [f for (_, fp), f in facts.periods({"10-Q"}, 255, 290).items()
@@ -202,13 +207,39 @@ def _pick(facts, year, quarter):
         notes.append("Not reported in both filings, so not shown separately: "
                      + ", ".join(dropped) + ".")
     start = date.fromordinal(date.fromisoformat(nine[0]["end"]).toordinal() + 1).isoformat()
-    return dict(period, start=start), q4, year, notes
+    return dict(period, start=start), q4, year, notes, nine[0]
 
 
-def build(data, cik, ticker, year=None, quarter=None):
-    """Turn company facts into the statement format that statement.py checks."""
+def _filing(cik, accession):
+    return f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession.replace('-', '')}/"
+
+
+def _add_sources(st, facts, cik, period, nine, get):
+    """Add where the revenue comes from. The chart is still useful without it."""
+    try:
+        minus, full, whole = None, st["revenue"], period
+        if nine:
+            first = _lines(facts, nine)["revenue"]
+            minus = (_filing(cik, nine["accn"]), nine, first)
+            full += first
+            whole = dict(period, start=nine["start"])
+        st["segments"] = revenue_sources(get, _filing(cik, period["accn"]), whole, full, minus)
+        problem = "no breakdown in the filing's data adds up to total revenue."
+    except (EdgarError, ParseError, ValueError, KeyError) as e:
+        problem = str(e)
+    if st["segments"]:
+        st["segments_source"] = AUTOMATIC
+    else:
+        st["notes"].append(f"Revenue sources are not shown: {problem}")
+
+
+def build(data, cik, ticker, year=None, quarter=None, get=None):
+    """Turn company facts into the statement format that statement.py checks.
+
+    `get(url)` fetches a file of the filing; without it, revenue sources are left out.
+    """
     facts = Facts(data)
-    period, x, year, notes = _pick(facts, year, quarter)
+    period, x, year, notes, nine = _pick(facts, year, quarter)
     missing = [k for k in ("revenue", "net") if x[k] is None]
     if missing:
         raise EdgarError(f"The SEC data has no {' or '.join(missing)} figure for this period. "
@@ -259,8 +290,7 @@ def build(data, cik, ticker, year=None, quarter=None):
         "period": f"Q{quarter} {year}" if quarter else f"FY{year}",
         "period_start": period["start"], "period_end": period["end"],
         "currency": facts.currency,
-        "source": f"https://www.sec.gov/Archives/edgar/data/{cik}/"
-                  f"{period['accn'].replace('-', '')}/",
+        "source": _filing(cik, period["accn"]),
         "revenue": revenue, "segments": [],
         "cost_of_revenue": cost, "gross_profit": gross, "operating_expenses": items,
         "operating_income": operating,
@@ -268,9 +298,14 @@ def build(data, cik, ticker, year=None, quarter=None):
         "pretax_income": pretax, "income_tax": tax, "other_after_tax": after,
         "net_income": net, "notes": notes,
     }
+    if get:
+        _add_sources(st, facts, cik, period, nine, get)
     return st
 
 
 def fetch(ticker, year=None, quarter=None):
     data, cik = company_facts(ticker)
-    return build(data, cik, ticker, year, quarter)
+    
+    def get(url):  # a filing never changes, so its files are kept for good
+        return _get(url, "/".join(url.split("/")[-3:]), max_age=None)
+    return build(data, cik, ticker, year, quarter, get)

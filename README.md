@@ -12,21 +12,33 @@ python3 -m sankeycharts draw data/AAPL-FY2024.json       # redraw after editing 
 `fetch` takes the figures from the SEC's free structured data, saves them in `data/`, and writes
 the chart to `charts/` as a web page. None of this uses Claude.
 
-Common tickers are built in. For any other, use the SEC's company number (CIK) in place of the
-ticker, as in `fetch 1640147`, or set `SEC_USER_AGENT="Your Name you@example.com"` so the script can use the SEC's
-full ticker list, which refuses anonymous clients.
+### Tell the SEC who is asking
 
-## Adding what the SEC data leaves out
+The SEC only opens filings to scripts that give a contact address. Set this once per terminal:
 
-Revenue by segment is not in this SEC data. Add it to the file in `data/`, then run `draw`:
-
-```json
-"segments": [{"name": "Products", "value": 294866000000}, {"name": "Services", "value": 96169000000}]
+```sh
+export SEC_USER_AGENT="SankeyCharts you@example.com"
 ```
 
-Add `"segments_source": "..."` to say under the chart where they came from.
+Without it you still get the chart for common tickers, but not where the revenue comes from. For
+other tickers, use the SEC's company number (CIK) instead, as in `fetch 1640147`.
 
-Running `fetch` again keeps your segments and their source. Other edits to the file are replaced.
+## Where the revenue comes from
+
+`fetch` reads this from the tables tagged in the filing and uses a breakdown only if it adds up to
+reported revenue. It prefers products, then business segments, then regions. Long lists are cut to
+the nine largest lines and one for the rest.
+
+Some breakdowns add up to more than revenue, because segments sell to each other or the company
+takes off customer incentives. The gray flow shows what comes off.
+
+To use your own breakdown, edit the file in `data/` and run `draw`. Change `segments_source` too,
+and `fetch` will keep your version when it runs again. It replaces any other edits.
+
+```json
+"segments": [{"name": "Products", "value": 355533000000}, {"name": "Services", "value": 123301000000}],
+"segments_source": "Apple 10-K, page 40"
+```
 
 For a company that does not file with the SEC, write the file by hand:
 

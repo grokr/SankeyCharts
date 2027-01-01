@@ -9,20 +9,28 @@
   "revenue": 53101000000,
   "segments": [
     {
-      "name": "Client Computing",
-      "value": 30290000000
+      "name": "Client Computing Group",
+      "value": 30290000000.0
     },
     {
-      "name": "Data Center and AI",
-      "value": 12817000000
+      "name": "Intel Foundry",
+      "value": 17543000000.0
+    },
+    {
+      "name": "Datacenter and AI",
+      "value": 12817000000.0
     },
     {
       "name": "Network and Edge",
-      "value": 5842000000
+      "value": 5842000000.0
     },
     {
-      "name": "Foundry and other, net",
-      "value": 4152000000
+      "name": "All Other",
+      "value": 3824000000.0
+    },
+    {
+      "name": "Sales between segments and other adjustments",
+      "value": -17215000000.0
     }
   ],
   "cost_of_revenue": 35756000000,
@@ -48,5 +56,5 @@
   "other_after_tax": 477000000,
   "net_income": -18756000000,
   "notes": [],
-  "segments_source": "Intel 10-K for 2024, operating segments. Foundry and other is total revenue less the three product groups, so it is after sales between Intel's own segments."
+  "segments_source": "read automatically from the data in the filing."
 }

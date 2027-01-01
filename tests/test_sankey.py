@@ -3,6 +3,7 @@ import unittest
 
 from sankeycharts.edgar import build
 from sankeycharts.render import layout, money, render
+from sankeycharts.sources import PRODUCT, SEGMENT, breakdown, read_facts, to_segments
 from sankeycharts.statement import StatementError, stages
 
 PROFIT = {
@@ -106,6 +107,62 @@ class Edgar(unittest.TestCase):
         self.assertIn({"name": "Cost of products and services", "value": 400},
                       st["operating_expenses"])
         stages(st)
+
+
+def tagged(rows):
+    """rows: [({axis: member}, millions)]"""
+    return {("Revenues", frozenset(d.items())): v * 1e6 for d, v in rows}
+
+
+def products(*rows):
+    return [({PRODUCT: m}, v) for m, v in rows]
+
+
+class Sources(unittest.TestCase):
+    def names(self, rows, revenue):
+        found = breakdown(tagged(rows), revenue * 1e6)
+        return found and {n["name"]: n["value"] / 1e6 for n in to_segments(found, {})}
+
+    def test_subtotals_are_dropped(self):
+        rows = products(("Sales", 658), ("Credits", 20), ("Leasing", 17), ("Automotive", 695),
+                        ("Energy", 127), ("Services", 125))
+        self.assertEqual(self.names(rows, 947), {"Sales": 658, "Credits": 20, "Leasing": 17,
+                                                 "Energy": 127, "Services": 125})
+
+    def test_nothing_is_shown_unless_it_adds_up(self):
+        self.assertIsNone(self.names(products(("A", 500), ("B", 300), ("C", 100)), 1000))
+
+    def test_services_can_be_a_line_of_its_own(self):
+        rows = products(("Phone", 500), ("Tablet", 200), ("ProductMember", 700),
+                        ("ServiceMember", 300))
+        self.assertEqual(self.names(rows, 1000), {"Phone": 500, "Tablet": 200, "Service": 300})
+
+    def test_segment_is_split_into_its_products(self):
+        rows = [({SEGMENT: "Ads"}, 800), ({SEGMENT: "Cloud"}, 200),
+                ({SEGMENT: "Ads", PRODUCT: "Search"}, 600), ({SEGMENT: "Ads", PRODUCT: "Video"}, 200)]
+        self.assertEqual(self.names(rows, 1000), {"Search": 600, "Video": 200, "Cloud": 200})
+
+    def test_internal_sales_come_off_before_revenue(self):
+        rows = [({SEGMENT: "Chips"}, 900), ({SEGMENT: "Foundry"}, 300),
+                ({"ConsolidationItemsAxis": "IntersegmentEliminationMember"}, -200)]
+        names = self.names(rows, 1000)
+        self.assertEqual(names["Sales between segments and other adjustments"], -200)
+        st = dict(PROFIT, segments=[{"name": n, "value": v} for n, v in names.items()])
+        nodes, _ = layout(st)
+        shown = {n.name: n.value / 1e6 for n in nodes}
+        self.assertEqual((shown["Before deductions"], shown["Revenue"]), (1200, 1000))
+        self.assertIn("Taken off to reach revenue", render(st))
+
+    def test_reads_only_the_period_asked_for(self):
+        def context(id, year):
+            return (f'<context id="{id}"><entity><segment><m dimension="x:{PRODUCT}">x:Phone</m>'
+                    f'</segment></entity><period><startDate>{year}-01-01</startDate><endDate>'
+                    f'{year}-12-31</endDate></period></context>')
+        xml = ('<xbrl xmlns="http://www.xbrl.org/2003/instance" xmlns:g="g">' + context("a", 2024)
+               + context("b", 2023) + '<g:Revenues contextRef="a">5</g:Revenues>'
+               '<g:Revenues contextRef="b">4</g:Revenues></xbrl>')
+        self.assertEqual(read_facts(xml, "2024-01-01", "2024-12-31"),
+                         {("Revenues", frozenset([(PRODUCT, "Phone")])): 5})
 
 
 if __name__ == "__main__":
