@@ -1,0 +1,56 @@
+{
+  "company": "NVIDIA CORP",
+  "ticker": "NVDA",
+  "period": "FY2026",
+  "period_start": "2025-01-27",
+  "period_end": "2026-01-25",
+  "currency": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
+  "revenue": 215938000000,
+  "segments": [
+    {
+      "name": "Compute",
+      "value": 162361000000.0
+    },
+    {
+      "name": "Networking",
+      "value": 31376000000.0
+    },
+    {
+      "name": "Gaming",
+      "value": 16042000000.0
+    },
+    {
+      "name": "Professional Visualization",
+      "value": 3191000000.0
+    },
+    {
+      "name": "Automotive",
+      "value": 2349000000.0
+    },
+    {
+      "name": "OEM and Other",
+      "value": 619000000.0
+    }
+  ],
+  "cost_of_revenue": 62475000000,
+  "gross_profit": 153463000000,
+  "operating_expenses": [
+    {
+      "name": "Research and development",
+      "value": 18497000000
+    },
+    {
+      "name": "Selling, general and administrative",
+      "value": 4579000000
+    }
+  ],
+  "operating_income": 130387000000,
+  "other_income": 11063000000,
+  "pretax_income": 141450000000,
+  "income_tax": 21383000000,
+  "other_after_tax": 0,
+  "net_income": 120067000000,
+  "notes": [],
+  "segments_source": "read automatically from the data in the filing."
+}
