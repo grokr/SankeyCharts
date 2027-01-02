@@ -28,8 +28,10 @@ COST = ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold",
         "CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization"]
 PRETAX = [
     "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
-    "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
-    "IncomeLossFromContinuingOperationsBeforeIncomeTaxesDomestic"]
+    "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"]
+# Some companies, such as Oracle, tag only the two parts. One part alone is not the total.
+PRETAX_PARTS = ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesDomestic",
+                "IncomeLossFromContinuingOperationsBeforeIncomeTaxesForeign"]
 NET = ["NetIncomeLoss", "ProfitLoss"]
 TAX = ["IncomeTaxExpenseBenefit"]
 SGA = ["SellingGeneralAndAdministrativeExpense"]
@@ -161,6 +163,10 @@ def _lines(facts, period):
     lines = {"revenue": revenue, "cost": get(COST), "gross": get(["GrossProfit"]),
              "operating": get(["OperatingIncomeLoss"]), "pretax": get(PRETAX),
              "tax": get(TAX), "net": get(NET)}
+    if lines["pretax"] is None:
+        parts = [get([t]) for t in PRETAX_PARTS]
+        if None not in parts:
+            lines["pretax"] = sum(parts)
     groups = OPEX + ([] if get(SGA) is not None else SPLIT_SGA) + FINANCIAL_COSTS
     for name, tags in groups:
         lines["item:" + name] = get(tags)
@@ -285,6 +291,9 @@ def build(data, cik, ticker, year=None, quarter=None, get=None):
                          "is shown. One line may already be counted in another.")
 
     after = net - (pretax - tax)
+    if abs(after) > 0.25 * abs(net):
+        notes.append("Other after-tax items are unusually large. Check pretax income, tax and net "
+                     "income against the filing.")
     st = {
         "company": data.get("entityName", ticker), "ticker": ticker.upper(),
         "period": f"Q{quarter} {year}" if quarter else f"FY{year}",

@@ -1,0 +1,74 @@
+{
+  "company": "Oracle Corporation",
+  "ticker": "ORCL",
+  "period": "FY2026",
+  "period_start": "2025-06-01",
+  "period_end": "2026-05-31",
+  "currency": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/",
+  "revenue": 67357000000,
+  "segments": [
+    {
+      "name": "Cloud",
+      "value": 33989000000
+    },
+    {
+      "name": "Software",
+      "value": 24541000000
+    },
+    {
+      "name": "Services",
+      "value": 5743000000
+    },
+    {
+      "name": "Hardware",
+      "value": 3084000000
+    }
+  ],
+  "cost_of_revenue": null,
+  "gross_profit": null,
+  "operating_expenses": [
+    {
+      "name": "Cloud and software costs",
+      "value": 17597000000
+    },
+    {
+      "name": "Research and development",
+      "value": 10272000000
+    },
+    {
+      "name": "Sales and marketing",
+      "value": 8331000000
+    },
+    {
+      "name": "Services costs",
+      "value": 4556000000
+    },
+    {
+      "name": "Restructuring and other",
+      "value": 1838000000
+    },
+    {
+      "name": "Amortization of intangible assets",
+      "value": 1671000000
+    },
+    {
+      "name": "General and administrative",
+      "value": 1618000000
+    },
+    {
+      "name": "Hardware costs",
+      "value": 868000000
+    }
+  ],
+  "operating_income": 20606000000,
+  "other_income": -1052000000,
+  "pretax_income": 19554000000,
+  "income_tax": 2467000000,
+  "other_after_tax": 0,
+  "net_income": 17087000000,
+  "notes": [
+    "Cost lines are from the statement of operations in the filing."
+  ],
+  "segments_source": "Oracle 10-K for fiscal 2026, statement of operations."
+}

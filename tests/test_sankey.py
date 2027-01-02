@@ -99,6 +99,16 @@ class Edgar(unittest.TestCase):
         self.assertEqual(st["period_start"], "2024-10-01")
         stages(st)
 
+    def test_pretax_is_never_just_the_domestic_part(self):
+        tags = self.data["facts"]["us-gaap"]
+        name = "IncomeLossFromContinuingOperationsBeforeIncomeTaxes"
+        row = ("2024-01-01", "2024-12-31", 100, "10-K", 2024, "FY", "K24")
+        tags.update(facts({name + "Domestic": [row]})["facts"]["us-gaap"])
+        self.assertEqual(build(self.data, 1, "ex")["pretax_income"], 300)  # net plus tax
+        other = row[:2] + (205,) + row[3:]
+        tags.update(facts({name + "Foreign": [other]})["facts"]["us-gaap"])
+        self.assertEqual(build(self.data, 1, "ex")["pretax_income"], 305)
+
     def test_insurers_have_no_gross_profit(self):
         tags = self.data["facts"]["us-gaap"]
         tags["PolicyholderBenefitsAndClaimsIncurredNet"] = tags.pop("ResearchAndDevelopmentExpense")
